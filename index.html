@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧管理學院 AI發展計畫辦公室</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      background: #f8fcff;
+      color: #0f172a;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #dbeafe;
+      box-shadow: 0 2px 12px rgba(14, 165, 233, 0.08);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #38bdf8, #67e8f9);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 12px 24px rgba(14, 165, 233, 0.25);
+    }
+
+    .brand small {
+      display: block;
+      color: #0284c7;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      color: #475569;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav a:hover {
+      color: #0284c7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 28px 90px;
+      background: linear-gradient(120deg, rgba(224, 247, 255, 0.95), rgba(255,255,255,0.95), rgba(236,253,245,0.75));
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      left: -120px;
+      top: 50px;
+      border-radius: 999px;
+      background: rgba(186, 230, 253, 0.75);
+      filter: blur(55px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -140px;
+      bottom: 0;
+      border-radius: 999px;
+      background: rgba(165, 243, 252, 0.75);
+      filter: blur(60px);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0369a1;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.10);
+      margin-bottom: 26px;
+    }
+
+    .hero h2 {
+      font-size: clamp(46px, 7vw, 76px);
+      font-weight: 950;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 26px;
+    }
+
+    .hero p {
+      max-width: 850px;
+      margin: 0 auto;
+      color: #475569;
+      font-size: 24px;
+      line-height: 1.9;
+    }
+
+    .buttons {
+      margin-top: 38px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 30px;
+      border-radius: 18px;
+      font-size: 20px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: #0ea5e9;
+      box-shadow: 0 14px 26px rgba(14, 165, 233, 0.24);
+    }
+
+    .btn-secondary {
+      color: #0369a1;
+      background: #fff;
+      border-color: #bae6fd;
+    }
+
+    .highlight-grid {
+      max-width: 1000px;
+      margin: 58px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .highlight-card,
+    .card,
+    .about-box,
+    .contact-box {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 18px 35px rgba(14, 165, 233, 0.10);
+      border-radius: 30px;
+    }
+
+    .highlight-card {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .highlight-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: #f0f9ff;
+      color: #0284c7;
+      font-size: 30px;
+    }
+
+    .highlight-card h3 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .highlight-card p {
+      color: #475569;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    section {
+      padding: 86px 28px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title .eyebrow,
+    .eyebrow {
+      color: #0284c7;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+    }
+
+    .section-title h2,
+    .about-box h2,
+    .achievement h2,
+    .contact-text h2 {
+      font-size: clamp(38px, 4vw, 54px);
+      font-weight: 950;
+      line-height: 1.25;
+    }
+
+    .section-title p,
+    .about-box p,
+    .achievement p,
+    .contact-text p {
+      color: #475569;
+      font-size: 22px;
+      line-height: 1.9;
+    }
+
+    .about-box {
+      padding: 54px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .light-section {
+      background: linear-gradient(180deg, #ffffff, #f0f9ff);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      padding: 30px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(14, 165, 233, 0.16);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 22px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #e0f2fe, #ecfeff);
+      color: #0284c7;
+      font-size: 30px;
+    }
+
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .course-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .course-line {
+      height: 9px;
+      background: linear-gradient(90deg, #38bdf8, #67e8f9);
+    }
+
+    .course-content {
+      padding: 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 15px;
+      background: #f0f9ff;
+      color: #0369a1;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .note {
+      margin-top: 22px;
+      color: #0369a1;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .achievement-wrap {
+      background: linear-gradient(180deg, #f0f9ff, #ffffff);
+    }
+
+    .achievement {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .achievement-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 10px 20px rgba(14, 165, 233, 0.08);
+      font-size: 21px;
+      color: #334155;
+    }
+
+    .check {
+      color: #0284c7;
+      font-weight: 900;
+      font-size: 24px;
+    }
+
+    .contact-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 34px;
+      padding: 5px;
+      background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+      box-shadow: 0 22px 45px rgba(14, 165, 233, 0.20);
+    }
+
+    .contact-box {
+      border: none;
+      padding: 54px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact-info {
+      background: #f0f9ff;
+      border-radius: 28px;
+      padding: 32px;
+    }
+
+    .contact-info h3 {
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: #475569;
+      font-size: 20px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .contact-info .btn {
+      width: 100%;
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e0f2fe;
+      color: #64748b;
+      text-align: center;
+      padding: 34px 28px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        display: none;
+      }
+
+      .highlight-grid,
+      .card-grid,
+      .course-grid,
+      .about-box,
+      .achievement,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 86px;
+      }
+
+      .about-box,
+      .contact-box {
+        padding: 34px;
+      }
+
+      body {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-icon">院</div>
+        <div>
+          <small>智慧管理學院</small>
+          <h1>AI發展計畫辦公室</h1>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#about">關於我們</a>
+        <a href="#services">服務項目</a>
+        <a href="#courses">課程活動</a>
+        <a href="#contact">聯絡我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge">✦ AI × 數位轉型 × 智慧管理</div>
+        <h2>打造明亮、智慧、可落地的AI應用基地</h2>
+        <p>
+          以AI工具、資料分析、流程數位化與Ragic智慧系統建構為核心，
+          協助學院、教師、學生與企業建立可執行、可驗收、可擴充的數位轉型能力。
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#courses">查看課程活動 →</a>
+          <a class="btn btn-secondary" href="#services">了解服務項目</a>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <div class="highlight-icon">👥</div>
+            <h3>產學合作</h3>
+            <p>連結企業需求與學院能量</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">✨</div>
+            <h3>AI創新</h3>
+            <p>推動教學與行政智慧化</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">📊</div>
+            <h3>數據決策</h3>
+            <p>建立資料分析與成果追蹤</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-box">
+        <div>
+          <div class="eyebrow">ABOUT</div>
+          <h2>關於智慧管理學院AI發展計畫辦公室</h2>
+        </div>
+        <p>
+          本辦公室以推動AI應用、智慧管理、數位轉型與產學合作為目標，
+          透過課程設計、工作坊、企業輔導、資料分析與系統建置，
+          協助校內外單位將AI概念轉化為實際可用的工作流程與管理系統。
+        </p>
+      </div>
+    </section>
+
+    <section id="services" class="light-section">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">SERVICES</div>
+          <h2>服務項目</h2>
+          <p>從AI觀念建立到流程設計、資料分析與系統落地，提供完整的數位轉型支援。</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>AI導入規劃</h3>
+            <p>盤點流程痛點，規劃可落地的AI應用情境。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🗄️</div>
+            <h3>資料盤點分析</h3>
+            <p>建立資料欄位、指標、表單與分析基礎。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>流程數位化</h3>
+            <p>將紙本與Excel作業轉為可追蹤的數位流程。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3>AI人才培訓</h3>
+            <p>設計AI工具、資料分析與智慧系統實作課程。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">COURSES</div>
+          <h2>課程與活動</h2>
+        </div>
+
+        <div class="course-grid">
+          <div class="card course-card">
+            <div class="course-line"></div>
+            <div class="course-content">
+              <span class="tag">企業培訓</span>
+              <h3>AI導入與企業流程數位化實務</h3>
+              <p>建立AI導入觀念，學習企業資料盤點、流程分析與Ragic系統建構。</p>
+              <div class="note">📅 可依需求安排課程時數與內容</div>
+            </div>
+          </div>
+
+          <div class="card course-card">
+            <div class="course-line"></div>
+            <div class="course-content">
+              <span class="tag">行政增能</span>
+              <h3>AI辦公應用與資料分析</h3>
+              <p>運用AI提升Excel、簡報、文書、資料整理與行政作業效率。</p>
+              <div class="note">📅 可依需求安排課程時數與內容</div>
+            </div>
+          </div>
+
+          <div class="card course-card">
+            <div class="course-line"></div>
+            <div class="course-content">
+              <span class="tag">實作課程</span>
+              <h3>Ragic智慧系統建構實作</h3>
+              <p>從表單設計、權限設定、流程管理到報表應用，完成可用系統雛形。</p>
+              <div class="note">📅 可依需求安排課程時數與內容</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="achievement-wrap">
+      <div class="container achievement">
+        <div>
+          <div class="eyebrow">ACHIEVEMENTS</div>
+          <h2>推動成果</h2>
+          <p>
+            聚焦於教學創新、行政效率、企業流程改善與智慧系統建構，
+            逐步累積可展示、可複製的AI應用成果。
+          </p>
+        </div>
+        <div class="achievement-list">
+          <div class="achievement-item"><span class="check">✓</span> 辦理AI實務應用課程與工作坊</div>
+          <div class="achievement-item"><span class="check">✓</span> 推動Ragic表單與管理系統建置</div>
+          <div class="achievement-item"><span class="check">✓</span> 協助產業進行流程改善與數位轉型</div>
+          <div class="achievement-item"><span class="check">✓</span> 支援教師AI創新教學與成果整理</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-shell">
+        <div class="contact-box">
+          <div class="contact-text">
+            <div class="eyebrow">CONTACT</div>
+            <h2>需要AI課程、企業輔導或系統規劃？</h2>
+            <p>
+              歡迎與智慧管理學院AI發展計畫辦公室聯繫，
+              共同規劃AI導入、資料盤點、Ragic系統建置與數位轉型課程。
+            </p>
+          </div>
+          <div class="contact-info">
+            <h3>✉ 聯絡資訊</h3>
+            <p>單位：智慧管理學院AI發展計畫辦公室</p>
+            <p>服務：AI課程、企業輔導、資料分析、Ragic系統建置</p>
+            <a class="btn btn-primary" href="mailto:">洽詢合作</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 智慧管理學院 AI發展計畫辦公室. All rights reserved.
+  </footer>
+</body>
+</html>
