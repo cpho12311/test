@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日常記帳</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="summary-panel" aria-label="本月摘要">
+        <div>
+          <p class="eyebrow">日常記帳</p>
+          <h1>把每天的收支記清楚</h1>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span>總收入</span>
+            <strong id="totalIncome">$0</strong>
+          </article>
+          <article class="summary-card">
+            <span>總支出</span>
+            <strong id="totalExpense">$0</strong>
+          </article>
+          <article class="summary-card balance">
+            <span>結餘</span>
+            <strong id="balance">$0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="entryForm" class="entry-form" autocomplete="off">
+          <h2>新增紀錄</h2>
+          <label>
+            類型
+            <select id="type" name="type" required>
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+            </select>
+          </label>
+          <label>
+            金額
+            <input id="amount" name="amount" type="number" min="1" step="1" placeholder="例如 120" required />
+          </label>
+          <label>
+            分類
+            <input id="category" name="category" type="text" maxlength="20" placeholder="餐飲、交通、薪水" required />
+          </label>
+          <label>
+            日期
+            <input id="date" name="date" type="date" required />
+          </label>
+          <label>
+            備註
+            <input id="note" name="note" type="text" maxlength="40" placeholder="可留空" />
+          </label>
+          <button type="submit">加入紀錄</button>
+        </form>
+
+        <section class="records-panel" aria-label="記帳紀錄">
+          <div class="records-toolbar">
+            <h2>收支紀錄</h2>
+            <div class="filter-row">
+              <select id="filterType" aria-label="篩選類型">
+                <option value="all">全部</option>
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+              </select>
+              <button id="clearAll" class="ghost" type="button">清空</button>
+            </div>
+          </div>
+          <div id="emptyState" class="empty-state">還沒有紀錄，先新增一筆吧。</div>
+          <ul id="recordList" class="record-list"></ul>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
